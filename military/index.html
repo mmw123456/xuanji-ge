@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>军事理论复习刷题</title>
+<style>
+:root{--ink:#3c3c3c;--ink2:#6b6b6b;--line:#e5e5e5;--line2:#d4d4d4;--blue:#1cb0f6;--blue-d:#1899d6;--blue-bg:#ddf4ff;--blue-line:#84d8ff;--green:#58cc02;--green-d:#46a302;--green-t:#58a700;--green-bg:#d7ffb8;--green-line:#a5ed6e;--red:#ff4b4b;--red-d:#ea2b2b;--red-bg:#ffdfe0;--red-line:#ffb2b2;--orange:#ff9600;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,'PingFang SC','Microsoft YaHei',sans-serif;--mono:ui-monospace,Menlo,monospace;--std:cubic-bezier(.2,0,0,1);--dec:cubic-bezier(.05,.7,.1,1);--acc:cubic-bezier(.3,0,1,1);--spring:cubic-bezier(.34,1.4,.64,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#f7f7f7;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
+button{font-family:var(--sans);cursor:pointer;color:var(--ink);touch-action:manipulation}
+.app{max-width:980px;margin:0 auto;min-height:100dvh;background:#fff;display:flex;flex-direction:column}
+.toolbar{height:52px;background:#fff;border-bottom:2px solid var(--line);display:flex;align-items:center;padding:0 16px;gap:12px;position:sticky;top:0;z-index:5}
+.dots{display:flex;gap:8px}.dots i{width:12px;height:12px;border-radius:50%}.r{background:#ff5f57}.y{background:#febc2e}.g{background:#28c840}
+.ttl{font-weight:800;font-size:15px;color:var(--blue-d)}.meta{margin-left:auto;font-size:11px;color:var(--ink2);font-family:var(--mono)}
+nav{display:flex;gap:6px;padding:10px 14px;border-bottom:2px solid var(--line);background:#fff;position:sticky;top:52px;z-index:5;overflow-x:auto}
+nav button{min-height:44px;padding:6px 16px;border:2px solid transparent;border-radius:14px;background:transparent;font-size:14px;font-weight:700;color:var(--ink2);white-space:nowrap;transition:background .16s var(--std),color .16s var(--std),transform .09s var(--std)}
+nav button:active{transform:scale(.96)}nav button.on{background:var(--blue-bg);border-color:var(--blue-line);color:var(--blue-d)}
+main{padding:18px 16px 40px;flex:1}
+.view{animation:vin .28s var(--dec)}@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.view.leaving{animation:vout .2s var(--acc) both;pointer-events:none}
+.view.leaving.fast{animation-duration:.14s}
+@keyframes vout{to{opacity:0;transform:translateY(-6px)}}
+.hero{background:var(--blue-bg);border:2px solid var(--blue-line);border-radius:20px;padding:22px;margin-bottom:16px}
+.hero h1{margin:0 0 6px;font-size:24px;color:var(--blue-d)}.hero p{margin:0;color:#4b4b4b}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:#fff;border:2px solid var(--line);border-radius:16px;box-shadow:0 3px 0 var(--line);padding:14px;animation:vin .28s var(--dec) both}
+.stat b{font-size:22px;display:block;color:var(--green)}.stat span{color:var(--ink2);font-size:12px;font-weight:600}
+.btn{min-height:50px;padding:10px 22px;border:0;border-radius:16px;background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-d);font-weight:800;font-size:15px;letter-spacing:.06em;transition:transform .09s var(--std),box-shadow .09s var(--std),background .16s var(--std)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--green-d)}
+.btn:disabled{background:var(--line);color:#afafaf;box-shadow:0 4px 0 var(--line2);cursor:default}
+.btn:disabled:active{transform:none;box-shadow:0 4px 0 var(--line2)}
+.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.btn.ghost:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{min-height:44px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 3px 0 var(--line);font-size:13px;font-weight:600;transition:transform .09s var(--std),box-shadow .09s var(--std),background .16s var(--std),border-color .16s var(--std)}
+.chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+@media(hover:hover){.chip:hover{border-color:var(--blue-line);background:var(--blue-bg)}.btn:hover{filter:brightness(1.05)}.opt:hover{border-color:var(--line2);background:#f7f7f7}.opt.sel:hover{background:var(--blue-bg)}}
+.progress{height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 16px}
+.progress i{display:block;height:100%;background:linear-gradient(180deg,#7ee82e,var(--green));border-radius:99px;transition:width .35s var(--dec)}
+.progress i.glow{animation:glow .42s ease-out}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(88,204,2,.55);filter:brightness(1.25)}100%{box-shadow:0 0 14px 4px rgba(88,204,2,0);filter:brightness(1)}}
+.qhead{display:flex;gap:6px;align-items:center;color:var(--ink2);font-size:12px;font-family:var(--mono);flex-wrap:wrap}
+.tag{background:var(--blue-bg);color:var(--blue-d);border-radius:8px;padding:2px 8px;font-family:var(--sans);font-weight:700}
+.tag.streak{background:#fff3d6;color:#c77400}
+.tag.streak.pop{animation:pop .38s var(--spring)}
+.stem{font-size:18px;font-weight:700;margin:14px 0 18px;animation:vin .2s var(--dec)}
+.opt{display:flex;gap:12px;align-items:center;width:100%;min-height:54px;text-align:left;padding:12px 14px;margin-bottom:10px;border:2px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 3px 0 var(--line);font-size:15px;font-weight:600;transition:background .16s var(--std),border-color .16s var(--std),transform .09s var(--std),box-shadow .09s var(--std);animation:vin .22s var(--dec) both}
+.opt:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.opt .lt{width:30px;height:30px;flex:none;border-radius:50%;background:#f7f7f7;border:2px solid var(--line);color:#afafaf;display:grid;place-items:center;font-weight:800;font-size:13px;transition:background .16s var(--std),border-color .16s var(--std),color .16s var(--std)}
+.opt.sel{background:var(--blue-bg);border-color:var(--blue-line);box-shadow:0 3px 0 var(--blue-line);color:var(--blue-d)}
+.opt.sel:active{box-shadow:0 1px 0 var(--blue-line)}
+.opt.sel .lt{background:var(--blue);border-color:var(--blue);color:#fff;animation:pop .22s var(--spring)}
+@keyframes pop{0%{transform:scale(.6)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
+.opt.right{background:var(--green-bg);border-color:var(--green);box-shadow:0 3px 0 var(--green-line);color:var(--green-t)}
+.opt.right .lt{background:var(--green);border-color:var(--green);color:#fff}
+.opt.wrong{background:var(--red-bg);border-color:var(--red);box-shadow:0 3px 0 var(--red-line);color:var(--red-d);animation:shake .32s var(--std)}
+.opt.wrong .lt{background:var(--red);border-color:var(--red);color:#fff}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.pulse{animation:pulse .42s ease-out}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(88,204,2,.45)}100%{box-shadow:0 0 0 12px rgba(88,204,2,0)}}
+.feedback{border-radius:16px;border:2px solid;padding:14px 16px;margin:14px 0;animation:vin .22s var(--dec);font-weight:600}
+.feedback.ok{background:var(--green-bg);border-color:var(--green-line);color:var(--green-t)}
+.feedback.no{background:var(--red-bg);border-color:var(--red-line);color:var(--red-d)}
+.feedback .badge{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-weight:800;margin-right:8px;vertical-align:-6px;animation:pop .38s var(--spring)}
+.feedback.ok .badge{background:var(--green)}
+.feedback.no .badge{background:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.kp-ch{margin-bottom:18px}.kp-ch h3{margin:0 0 10px;font-size:16px;color:var(--ink)}
+.kp{background:#fff;border:2px solid var(--line);border-radius:16px;box-shadow:0 3px 0 var(--line);padding:12px 14px;margin-bottom:8px;animation:vin .28s var(--dec) both}
+.kp b{color:var(--blue-d)}
+.empty{color:var(--ink2);text-align:center;padding:50px 0;font-weight:600}
+.score{font-size:44px;font-weight:800;color:var(--green);animation:big .38s var(--spring)}@keyframes big{from{transform:scale(.9);opacity:0}}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:var(--line2);border-radius:3px}
+::selection{background:#b8e6ff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* iOS Safari 适配（2026-12-16） */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overscroll-behavior-y:none}
+button,input,textarea,select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{-webkit-appearance:none;appearance:none;-webkit-touch-callout:none}
+input,textarea,select{font-size:16px}
+
+.app{min-height:100vh;min-height:100dvh}
+.toolbar{height:calc(52px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+nav{top:calc(52px + env(safe-area-inset-top,0px));-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+main{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+.opt,.chip,.btn{-webkit-touch-callout:none}
+</style></head><body>
+<div class="app">
+<div class="toolbar"><div class="dots"><i class="r"></i><i class="y"></i><i class="g"></i></div><div class="ttl">军事理论复习刷题</div><div class="meta">67 题 · 14 章</div></div>
+<nav id="nav">
+<button data-v="home" class="on">首页</button><button data-v="quiz">刷题</button><button data-v="kp">知识点</button><button data-v="wrong">错题本 <span id="wrongN"></span></button>
+</nav>
+<main id="main"></main>
+</div>
+<script>
+const DATA={"chapters": [{"id": 1, "name": "中国国防"}, {"id": 2, "name": "军事思想"}, {"id": 3, "name": "现代战争"}, {"id": 4, "name": "信息化装备"}, {"id": 5, "name": "完整准确领会总体国家安全观"}, {"id": 6, "name": "在党的领导下走好中国特色国家安全道路"}, {"id": 7, "name": "更好统筹发展和安全"}, {"id": 8, "name": "坚持以人民安全为宗旨"}, {"id": 9, "name": "坚持以政治安全为根本"}, {"id": 10, "name": "坚持以经济安全为基础"}, {"id": 11, "name": "坚持以军事、科技、文化、社会安全为保障"}, {"id": 12, "name": "坚持以促进国际安全为依托"}, {"id": 13, "name": "筑牢其他各领域国家安全屏障"}, {"id": 14, "name": "争做总体国家安全观坚定践行者"}], "questions": [{"id": "ch1-1", "chapter": 1, "num": 1, "type": "单选", "stem": "1949年11月11日，中国人民解放军（）正式成立", "options": ["空军", "陆军", "第二炮兵", "海军"], "answer": "A"}, {"id": "ch1-2", "chapter": 1, "num": 2, "type": "单选", "stem": "从2001年起，全民国防教育日为每年9月的（）", "options": ["第三个星期六", "第二个星期日", "第二个星期六", "第三个星期日"], "answer": "A"}, {"id": "ch1-3", "chapter": 1, "num": 3, "type": "判断", "stem": "党的十八大以来，国防和军队建设取得历史性成就、发生历史性变革。", "options": ["对", "错"], "answer": "A"}, {"id": "ch1-4", "chapter": 1, "num": 4, "type": "多选", "stem": "下列属于我国航空母舰的是（）", "options": ["福建舰", "山东舰", "临沂舰", "辽宁舰"], "answer": "ABD"}, {"id": "ch1-5", "chapter": 1, "num": 5, "type": "多选", "stem": "人民军队的功能包括（）", "options": ["服务功能", "应战功能", "保障功能", "应急功能"], "answer": "ABD"}, {"id": "ch2-1", "chapter": 2, "num": 1, "type": "单选", "stem": "毛泽东提出（）是战争胜利的决定因素相关表述中，我军被称为（）", "options": ["中国人民解放军", "人民军队", "人民子弟兵", "红军"], "answer": "C"}, {"id": "ch2-2", "chapter": 2, "num": 2, "type": "单选", "stem": "决定战争胜负的根本因素是（）", "options": ["经济实力", "战略战术", "武器装备", "人民"], "answer": "D"}, {"id": "ch2-3", "chapter": 2, "num": 3, "type": "判断", "stem": "人民战争思想是毛泽东军事思想的重要组成部分。", "options": ["对", "错"], "answer": "A"}, {"id": "ch2-4", "chapter": 2, "num": 4, "type": "判断", "stem": "战争的胜负完全取决于武器装备的先进程度。", "options": ["对", "错"], "answer": "B"}, {"id": "ch2-5", "chapter": 2, "num": 5, "type": "多选", "stem": "关于备战、胜战、止战关系，下列说法正确的是（）", "options": ["只有备战才能胜战，胜战才能止战", "备战的目标是胜战，胜战的根本核心是能打胜仗，最终达成止战的目的", "备战是止战的前提，其实现途径是强国兴军", "战争是政治的延续，慎战是重战的延伸"], "answer": "ABCD", "note": "答案为推断，原测验未显示。原答 ABC 得 10/20（漏选得半分、无错选），故 D「战争是政治的延续，慎战是重战的延伸」应选，答案 ABCD。"}, {"id": "ch3-1", "chapter": 3, "num": 1, "type": "单选", "stem": "我军机械化建设经历了（）的发展历程", "options": ["机械化、信息化、智能化", "徒步化、机械化、信息化", "徒步化、骡马化、摩托化、机械化", "补给机械化、战斗机械化"], "answer": "C"}, {"id": "ch3-2", "chapter": 3, "num": 2, "type": "判断", "stem": "信息化战争是现代战争的基本形态。", "options": ["错", "对"], "answer": "B"}, {"id": "ch3-3", "chapter": 3, "num": 3, "type": "多选", "stem": "关于机械化、信息化、智能化关系，下列说法正确的是（）", "options": ["机械化是信息化、智能化发展的基础", "信息化是机械化、智能化发展的催化剂", "智能化是机械化、信息化发展的方向", "三者应融合发展"], "answer": "ABC"}, {"id": "ch3-4", "chapter": 3, "num": 4, "type": "多选", "stem": "新型作战力量包括（）", "options": ["定向能武器", "核导弹部队", "无人与智能作战系统", "太空与网络作战力量"], "answer": "ACD"}, {"id": "ch3-5", "chapter": 3, "num": 5, "type": "多选", "stem": "混合战争的特点包括（）", "options": ["力量多元", "边界模糊", "手段多样", "空间多维"], "answer": "ABCD", "note": "答案为推断，原测验未显示。原答 ACD 得 10/20（漏选得半分），漏选 B「边界模糊」——混合战争军民界限、战争与和平界限模糊是其典型特点，答案 ABCD。"}, {"id": "ch4-1", "chapter": 4, "num": 1, "type": "单选", "stem": "被称为现代战争“空中指挥所”的是（）", "options": ["运输机", "预警机", "侦察机", "轰炸机"], "answer": "B"}, {"id": "ch4-2", "chapter": 4, "num": 2, "type": "单选", "stem": "下列坦克中属于中国的是（）", "options": ["俄罗斯T-90", "法国勒克莱尔", "英国挑战者-Ⅱ", "中国99A"], "answer": "D"}, {"id": "ch4-3", "chapter": 4, "num": 3, "type": "单选", "stem": "我国万吨大驱是（）型驱逐舰", "options": ["051", "052", "055", "052D"], "answer": "C"}, {"id": "ch4-4", "chapter": 4, "num": 4, "type": "判断", "stem": "信息化装备对现代作战具有重要影响。", "options": ["错", "对"], "answer": "B"}, {"id": "ch4-5", "chapter": 4, "num": 5, "type": "多选", "stem": "信息化装备的作战效能包括（）", "options": ["信息力", "防护力", "火力", "机动力"], "answer": "ABCD"}, {"id": "ch5-1", "chapter": 5, "num": 1, "type": "判断", "stem": "总体国家安全观涵盖的重点领域包括政治安全、国土安全、军事安全、经济安全、金融安全、文化安全、社会安全、科技安全、网络人工智能数据安全、粮食安全、生态安全、资源安全、核安全、海外利益安全、生物安全、太空安全、极地安全、深海安全等。", "options": ["对", "错"], "answer": "A"}, {"id": "ch5-2", "chapter": 5, "num": 2, "type": "多选", "stem": "完整准确领会总体国家安全观，要把握其创立的（）", "options": ["重大意义", "核心要义", "重点领域", "基本特征"], "answer": "ABCD"}, {"id": "ch5-3", "chapter": 5, "num": 3, "type": "多选", "stem": "国土安全主要是指国家主权范围内的（）的安全", "options": ["领土", "领海", "领空", "太空"], "answer": "ABC"}, {"id": "ch5-4", "chapter": 5, "num": 4, "type": "单选", "stem": "党的十八届三中全会决定成立（）", "options": ["国家安全工作小组", "中共安全委员会", "国家安全局", "国家安全委员会"], "answer": "D"}, {"id": "ch5-5", "chapter": 5, "num": 5, "type": "单选", "stem": "总体国家安全观是一种运用（）认识和把握国家安全的思维", "options": ["感性思维", "形而上学思维", "理性思维", "系统思维"], "answer": "D"}, {"id": "ch6-1", "chapter": 6, "num": 1, "type": "多选", "stem": "关于提高公共安全治理水平，下列说法正确的是（）", "options": ["要坚持安全第一、预防为主，完善公共安全体系，推动公共安全治理模式向事前预防转型", "要推进安全生产风险专项整治，加强重点行业、重点领域安全监管", "要提高防灾减灾救灾和重大突发公共事件处置保障能力，加强国家区域应急力量建设", "要加强个人信息保护，保障个人信息权益"], "answer": "ABCD"}, {"id": "ch6-2", "chapter": 6, "num": 2, "type": "多选", "stem": "关于中国特色国家安全道路，下列说法正确的是（）", "options": ["我国的文化传统、历史和国情与我国选择的国家安全道路毫无关联，主要是参考国外先进的安全模式", "独特的文化传统、独特的历史和国情决定了我国必须走具有自身特色的国家安全道路", "中国特色国家安全道路不符合时代发展潮流，但适合中国自身特点", "中国特色国家安全道路是顺应时代发展潮流、适合中国自身特点的唯一正确的道路"], "answer": "BD"}, {"id": "ch6-3", "chapter": 6, "num": 3, "type": "多选", "stem": "中央国家安全委员会的主要职责包括（）", "options": ["制定实施国家安全战略", "推进国家安全法治建设", "制定国家安全工作方针政策", "统筹协调所有国家安全事项和工作"], "answer": "ABC", "note": "答案为推断，原测验未显示。原答 ABCD 得 0/20（含错选），D「统筹协调所有国家安全事项和工作」中「所有」表述过宽为错误项，答案 ABC。"}, {"id": "ch6-4", "chapter": 6, "num": 4, "type": "单选", "stem": "2013年，党的十八届三中全会决定成立（）", "options": ["国家安全部", "国家安全领导小组", "国家安全统筹平台", "中央国家安全委员会"], "answer": "D"}, {"id": "ch6-5", "chapter": 6, "num": 5, "type": "单选", "stem": "维护国家安全必须走（）的道路", "options": ["专门工作", "群众工作", "中国特色", "西方特色"], "answer": "C"}, {"id": "ch7-1", "chapter": 7, "num": 1, "type": "判断", "stem": "发展和安全是一体之两翼、驱动之双轮。", "options": ["对", "错"], "answer": "A"}, {"id": "ch7-2", "chapter": 7, "num": 2, "type": "判断", "stem": "安全是发展的前提，发展是安全的保障。", "options": ["对", "错"], "answer": "A"}, {"id": "ch7-3", "chapter": 7, "num": 3, "type": "判断", "stem": "统筹发展和安全，就是要把安全贯穿国家发展各领域全过程。", "options": ["对", "错"], "answer": "A"}, {"id": "ch7-4", "chapter": 7, "num": 4, "type": "单选", "stem": "统筹发展和安全，要坚持（）", "options": ["发展优先，安全其次", "安全优先，发展其次", "发展和安全并重", "只重发展不重安全"], "answer": "C"}, {"id": "ch7-5", "chapter": 7, "num": 5, "type": "单选", "stem": "更好统筹发展和安全的途径包括（）", "options": ["增强忧患意识", "坚持底线思维", "提高防控能力", "以上都是"], "answer": "D"}, {"id": "ch8-1", "chapter": 8, "num": 1, "type": "单选", "stem": "习近平指出，（）是人民幸福生活的基础", "options": ["经济繁荣是人民幸福的唯一条件", "国际地位决定人民的幸福程度", "科技发展是提升人民幸福感的关键", "人民健康对于幸福生活的重要性"], "answer": "D"}, {"id": "ch8-2", "chapter": 8, "num": 2, "type": "单选", "stem": "健全（）是维护人民安全的重要保障", "options": ["教育体系", "社会保障体系", "科技创新体系", "环境保护体系"], "answer": "B"}, {"id": "ch8-3", "chapter": 8, "num": 3, "type": "单选", "stem": "对非法金融活动应当（）", "options": ["鼓励群众参与", "严格监管和打击", "仅依靠市场自律", "忽视其风险"], "answer": "B"}, {"id": "ch8-4", "chapter": 8, "num": 4, "type": "多选", "stem": "突发事件包括（）", "options": ["重大自然灾害", "公共卫生事件", "事故灾难", "社会安全事件"], "answer": "ABCD"}, {"id": "ch8-5", "chapter": 8, "num": 5, "type": "多选", "stem": "维护人民安全的途径包括（）", "options": ["坚持以人民为中心", "保障人民生命财产安全", "提高公共安全治理水平", "完善社会治理体系"], "answer": "ABCD"}, {"id": "ch9-1", "chapter": 9, "num": 1, "type": "单选", "stem": "（）是国家安全的根本", "options": ["政治安全", "经济安全", "军事安全", "粮食安全"], "answer": "A"}, {"id": "ch9-2", "chapter": 9, "num": 2, "type": "多选", "stem": "坚持以政治安全为根本，要（）", "options": ["坚持不懈推进全面从严治党", "坚持以政治建设为统领", "坚持把思想建设作为党的基础性建设", "坚持增强党组织政治功能和组织功能"], "answer": "ABCD"}, {"id": "ch9-3", "chapter": 9, "num": 3, "type": "多选", "stem": "关于政治安全，下列说法正确的是（）", "options": ["政治安全攸关党和国家安危，是国家安全的根本", "政治安全是维护人民安全和国家利益的根本保障", "政治安全是坚持和发展中国特色社会主义的根本前提", "政治安全是全面践行总体国家安全观的根本要求"], "answer": "ABCD"}, {"id": "ch9-4", "chapter": 9, "num": 4, "type": "多选", "stem": "政治安全主要包括（）", "options": ["政权安全", "制度安全", "经济安全", "金融安全"], "answer": "AB"}, {"id": "ch9-5", "chapter": 9, "num": 5, "type": "单选", "stem": "维护政治安全，必须（）", "options": ["牢牢坚持中国共产党领导", "牢牢坚持中国特色社会主义制度", "牢牢坚持马克思主义指导地位", "以上都是"], "answer": "D"}, {"id": "ch10-1", "chapter": 10, "num": 1, "type": "单选", "stem": "经济安全是国家安全的（）", "options": ["根本", "基础", "保障", "依托"], "answer": "B"}, {"id": "ch10-2", "chapter": 10, "num": 2, "type": "单选", "stem": "经济安全状况良好表现为（）", "options": ["经济运行混乱", "经济运行顺畅程度上升，提高经济运行效率", "利益再分配失衡", "会导致经济混乱"], "answer": "B"}, {"id": "ch10-3", "chapter": 10, "num": 3, "type": "多选", "stem": "维护经济安全要（）", "options": ["坚持社会主义基本经济制度", "深化供给侧结构性改革", "建设现代化经济体系", "防范化解重大经济金融风险"], "answer": "ABCD"}, {"id": "ch10-4", "chapter": 10, "num": 4, "type": "多选", "stem": "经济安全面临的风险包括（）", "options": ["金融风险", "产业安全风险", "粮食安全风险", "能源资源安全风险"], "answer": "ABCD"}, {"id": "ch10-5", "chapter": 10, "num": 5, "type": "判断", "stem": "经济安全是国家安全的基础。", "options": ["对", "错"], "answer": "A"}, {"id": "ch11-1", "chapter": 11, "num": 1, "type": "单选", "stem": "军事、科技、文化、社会安全是国家安全的（）", "options": ["根本", "基础", "保障", "依托"], "answer": "C"}, {"id": "ch11-2", "chapter": 11, "num": 2, "type": "多选", "stem": "维护文化安全要（）", "options": ["坚持马克思主义在意识形态领域指导地位", "广泛践行社会主义核心价值观", "传承发展中华优秀传统文化", "提高公共安全治理水平"], "answer": "ABC"}, {"id": "ch11-3", "chapter": 11, "num": 3, "type": "多选", "stem": "维护社会安全要（）", "options": ["健全社会治理体系", "完善社会治安防控体系", "加强重点领域安全监管", "提高公共安全治理水平"], "answer": "ABCD"}, {"id": "ch11-4", "chapter": 11, "num": 4, "type": "判断", "stem": "科技安全是国家安全的重要保障。", "options": ["对", "错"], "answer": "A"}, {"id": "ch11-5", "chapter": 11, "num": 5, "type": "判断", "stem": "文化安全与国家安全无关。", "options": ["对", "错"], "answer": "B"}, {"id": "ch12-1", "chapter": 12, "num": 1, "type": "单选", "stem": "我国倡导的国际安全观不包括（）", "options": ["共同、综合、合作、可持续的安全观", "尊重各国主权、领土完整", "坚持单边主义", "重视各国合理安全关切"], "answer": "C"}, {"id": "ch12-2", "chapter": 12, "num": 2, "type": "单选", "stem": "习近平提出全球安全倡议是在（）年", "options": ["2022", "2020", "2018", "2015"], "answer": "A"}, {"id": "ch12-3", "chapter": 12, "num": 3, "type": "单选", "stem": "促进国际安全要（）", "options": ["坚持多边主义", "搞小圈子", "干涉他国内政", "以武力解决争端"], "answer": "A"}, {"id": "ch13-1", "chapter": 13, "num": 1, "type": "单选", "stem": "国土安全是国家生存和发展的基本条件，维护国土安全要（）", "options": ["加强边海空防建设", "放弃领土主权", "忽视边境管理", "减少国防投入"], "answer": "A"}, {"id": "ch13-2", "chapter": 13, "num": 2, "type": "单选", "stem": "生态安全屏障建设要坚持（）", "options": ["绿水青山就是金山银山", "先污染后治理", "过度开发资源", "忽视环境保护"], "answer": "A"}, {"id": "ch13-3", "chapter": 13, "num": 3, "type": "多选", "stem": "筑牢资源安全屏障要（）", "options": ["保障能源资源安全", "提高资源利用效率", "加强战略资源储备", "推进资源节约集约利用"], "answer": "ABCD"}, {"id": "ch13-4", "chapter": 13, "num": 4, "type": "多选", "stem": "维护网络安全要（）", "options": ["加强网络安全防护", "打击网络犯罪", "保护个人信息", "维护网络空间主权"], "answer": "ABCD"}, {"id": "ch13-5", "chapter": 13, "num": 5, "type": "判断", "stem": "核安全是国家安全的重要组成部分。", "options": ["对", "错"], "answer": "A"}, {"id": "ch14-1", "chapter": 14, "num": 1, "type": "单选", "stem": "总体国家安全观的核心是什么？", "options": ["以经济安全为基础", "以人民安全为宗旨", "以政治安全为根本", "以军事安全为保障"], "answer": "B"}, {"id": "ch14-2", "chapter": 14, "num": 2, "type": "多选", "stem": "下列哪些措施有助于增强大学生的国家安全意识？", "options": ["学习总体国家安全观", "参加国家安全教育日活动", "参与国际文化交流", "学习国家安全相关的法律法规"], "answer": "ABD"}, {"id": "ch14-3", "chapter": 14, "num": 3, "type": "多选", "stem": "下列哪些是总体国家安全观的基本要素？", "options": ["政治安全", "经济安全", "文化安全", "生态安全"], "answer": "ABCD"}, {"id": "ch14-4", "chapter": 14, "num": 4, "type": "判断", "stem": "总体国家安全观认为，国家安全仅限于国家内部的安全，不涉及外部因素。", "options": ["对", "错"], "answer": "B"}]};
+const KP=[{"id": 1, "name": "中国国防", "items": ["<b>人民空军成立</b>：1949年11月11日，中国人民解放军空军正式成立。", "<b>全民国防教育日</b>：从2001年起，为每年9月的第三个星期六。", "<b>我国航空母舰</b>：辽宁舰、山东舰、福建舰（临沂舰是护卫舰，不是航母）。", "<b>人民军队的功能</b>：应战、应急、服务（不含「保障功能」这一表述）。", "<b>历史性成就</b>：党的十八大以来，国防和军队建设取得历史性成就、发生历史性变革。"]}, {"id": 2, "name": "军事思想", "items": ["<b>人民子弟兵</b>：毛泽东相关表述中，我军被称为「人民子弟兵」。", "<b>决定战争胜负的根本因素是人民</b>，不是武器装备；「胜负完全取决于武器装备」是错误说法。", "<b>人民战争思想</b>是毛泽东军事思想的重要组成部分。", "<b>备战、胜战、止战</b>：只有备战才能胜战，胜战才能止战；备战目标是胜战，核心是能打胜仗，最终达成止战；备战是止战的前提，途径是强国兴军；战争是政治的延续，慎战是重战的延伸。"]}, {"id": 3, "name": "现代战争", "items": ["<b>我军机械化历程</b>：徒步化、骡马化、摩托化、机械化。", "<b>信息化战争</b>是现代战争的基本形态。", "<b>机械化、信息化、智能化关系</b>：机械化是基础，信息化是催化剂，智能化是方向（原题答案 ABC）。", "<b>新型作战力量</b>：定向能武器、无人与智能作战系统、太空与网络作战力量（核导弹部队不算「新型」）。", "<b>混合战争特点</b>：力量多元、边界模糊、手段多样、空间多维。"]}, {"id": 4, "name": "信息化装备", "items": ["<b>预警机</b>被称为现代战争「空中指挥所」。", "<b>中国坦克</b>：99A（T-90俄、勒克莱尔法、挑战者-Ⅱ英）。", "<b>万吨大驱</b>是055型驱逐舰。", "<b>信息化装备作战效能</b>：信息力、防护力、火力、机动力四者齐全；信息化装备对现代作战具有重要影响。"]}, {"id": 5, "name": "完整准确领会总体国家安全观", "items": ["<b>总体国家安全观五大要素</b>：以人民安全为宗旨、以政治安全为根本、以经济安全为基础、以军事科技文化社会安全为保障、以促进国际安全为依托。", "<b>重点领域</b>：政治、国土、军事、经济、金融、文化、社会、科技、网络人工智能数据、粮食、生态、资源、核、海外利益、生物、太空、极地、深海等安全。", "<b>领会总体国家安全观</b>要把握其创立的重大意义、核心要义、重点领域、基本特征。", "<b>国土安全</b>指领土、领海、领空安全（不含太空）。", "<b>国家安全委员会</b>：党的十八届三中全会决定成立；总体国家安全观是运用系统思维认识和把握国家安全。"]}, {"id": 6, "name": "在党的领导下走好中国特色国家安全道路", "items": ["<b>中国特色国家安全道路</b>：独特的文化传统、历史和国情决定必须走自身特色道路；它是顺应时代潮流、适合中国特点的唯一正确道路。", "<b>中央国家安全委员会职责</b>：制定实施国家安全战略、推进国家安全法治建设、制定国家安全工作方针政策（「统筹协调所有事项」表述过宽，为错误项）。", "<b>2013年党的十八届三中全会</b>决定成立中央国家安全委员会。", "<b>维护国家安全</b>必须走中国特色道路。", "<b>公共安全治理</b>：安全第一、预防为主，向事前预防转型；安全生产风险整治；防灾减灾与应急力量；个人信息保护。"]}, {"id": 7, "name": "更好统筹发展和安全", "items": ["<b>发展和安全</b>是一体之两翼、驱动之双轮。", "<b>安全是发展的前提，发展是安全的保障</b>。", "<b>统筹发展和安全</b>要把安全贯穿国家发展各领域全过程，坚持发展和安全并重。", "<b>途径</b>：增强忧患意识、坚持底线思维、提高防控能力。"]}, {"id": 8, "name": "坚持以人民安全为宗旨", "items": ["<b>人民健康</b>是人民幸福生活的基础。", "<b>社会保障体系</b>健全是维护人民安全的重要保障。", "<b>非法金融活动</b>要严格监管和打击。", "<b>突发事件</b>：重大自然灾害、公共卫生事件、事故灾难、社会安全事件。", "<b>维护人民安全途径</b>：以人民为中心、保障生命财产安全、提高公共安全治理水平、完善社会治理体系。"]}, {"id": 9, "name": "坚持以政治安全为根本", "items": ["<b>政治安全是国家安全的根本</b>，攸关党和国家安危。", "<b>政治安全主要包括政权安全和制度安全</b>（经济、金融安全不属于政治安全本身）。", "<b>维护政治安全</b>：牢牢坚持党的领导、中国特色社会主义制度、马克思主义指导地位。", "<b>以政治安全为根本要</b>：全面从严治党、以政治建设为统领、思想建设为基础性建设、增强党组织政治功能和组织功能。"]}, {"id": 10, "name": "坚持以经济安全为基础", "items": ["<b>经济安全是国家安全的基础</b>（根本是政治安全，保障是军事科技文化社会安全，依托是国际安全——四词别混）。", "<b>经济安全良好</b>表现为经济运行顺畅、效率提高。", "<b>维护经济安全</b>：坚持社会主义基本经济制度、深化供给侧结构性改革、建设现代化经济体系、防范化解重大经济金融风险。", "<b>经济安全风险</b>：金融、产业、粮食、能源资源等风险。"]}, {"id": 11, "name": "坚持以军事、科技、文化、社会安全为保障", "items": ["<b>军事、科技、文化、社会安全是国家安全的保障</b>。", "<b>维护文化安全</b>：坚持马克思主义在意识形态领域指导地位、践行社会主义核心价值观、传承发展中华优秀传统文化（「提高公共安全治理水平」属社会安全）。", "<b>维护社会安全</b>：健全社会治理体系、完善治安防控体系、加强重点领域安全监管、提高公共安全治理水平。", "<b>科技安全</b>是国家安全的重要保障；「文化安全与国家安全无关」是错误说法。"]}, {"id": 12, "name": "坚持以促进国际安全为依托", "items": ["<b>我国倡导的国际安全观</b>：共同、综合、合作、可持续的安全观；尊重主权领土完整；重视各国合理安全关切（不含单边主义）。", "<b>全球安全倡议</b>：习近平2022年提出。", "<b>促进国际安全</b>要坚持多边主义，不搞小圈子、不干涉内政、不以武力解决争端。"]}, {"id": 13, "name": "筑牢其他各领域国家安全屏障", "items": ["<b>国土安全</b>是国家生存和发展的基本条件，要加强边海空防建设。", "<b>生态安全</b>坚持绿水青山就是金山银山。", "<b>资源安全</b>：保障能源资源安全、提高利用效率、加强战略储备、节约集约利用。", "<b>网络安全</b>：加强防护、打击网络犯罪、保护个人信息、维护网络空间主权。", "<b>核安全</b>是国家安全的重要组成部分。"]}, {"id": 14, "name": "争做总体国家安全观坚定践行者", "items": ["<b>总体国家安全观的核心</b>是以人民安全为宗旨。", "<b>基本要素</b>包括政治、经济、文化、生态等各领域安全。", "<b>大学生增强国家安全意识</b>：学习总体国家安全观、参加国家安全教育日活动、学习国家安全法律法规（参与国际文化交流不直接算）。", "<b>国家安全不局限于内部</b>，涉及外部因素——「仅限内部」是错误说法。"]}];
+const $=s=>document.querySelector(s);
+const _memStore={};const _ls={get(k){try{return localStorage.getItem(k)}catch(e){return _memStore[k]??null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){_memStore[k]=v}}};
+let store;try{store=JSON.parse(_ls.get('junshi.quiz.v1')||'{"done":{},"wrong":[]}')}catch(e){store={done:{},wrong:[]}}
+function save(){_ls.set('junshi.quiz.v1',JSON.stringify(store));$('#wrongN').textContent=store.wrong.length?'('+store.wrong.length+')':''}
+let queue=[],qi=0,sel=new Set(),judged=false,timer=null,sec=0,mode='',streak=0,bestStreak=0,swapping=false;
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function swap(fn,ms){const v=document.querySelector('.view');if(!v||REDUCED){fn();return}if(swapping)return;swapping=true;v.classList.add('leaving');if(ms<200)v.classList.add('fast');setTimeout(()=>{swapping=false;fn()},ms)}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));swap(()=>({home,quiz:()=>startQuiz(queue.length?queue:shuffle(DATA.questions),'随机刷题'),kp,wrong}[v])(),200)}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+function home(){
+ const done=Object.keys(store.done).length, right=Object.values(store.done).filter(Boolean).length;
+ $('#main').innerHTML=`<div class="view"><div class="hero"><h1>军事理论与国家安全</h1><p>14 章章节测试原题共 67 道：单选 28 · 多选 25 · 判断 14。3 道原测验未显示答案的题已按得分推断并在解析中标注。</p></div>
+ <div class="stats">
+ <div class="stat"><b>67</b><span>总题量</span></div>
+ <div class="stat"><b>${done}</b><span>已练题数</span></div>
+ <div class="stat"><b>${done?Math.round(right/done*100):0}%</b><span>正确率</span></div>
+ <div class="stat"><b>${store.wrong.length}</b><span>错题本</span></div></div>
+ <div class="row"><button class="btn" onclick="startQuiz(shuffle(DATA.questions),'随机刷题')">随机刷全部 67 题</button>
+ <button class="btn ghost" onclick="show('kp')">先看知识点</button></div>
+ <h3 style="margin:22px 0 4px">按章节练习</h3><div class="chips">
+ ${DATA.chapters.map(c=>`<button class="chip" onclick="chapterQuiz(${c.id})">第${c.id}章 ${c.name}</button>`).join('')}
+ </div></div>`;save();
+}
+function chapterQuiz(id){startQuiz(DATA.questions.filter(q=>q.chapter===id),'第'+id+'章 '+DATA.chapters.find(c=>c.id===id).name)}
+function startQuiz(qs,m){queue=qs;mode=m;qi=0;sec=0;streak=0;bestStreak=0;clearInterval(timer);timer=setInterval(()=>{sec++;const t=$('#timer');if(t)t.textContent=fmt(sec)},1000);renderQ(true)}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function renderQ(fresh){
+ if(qi>=queue.length)return finish();
+ const q=queue[qi];sel=new Set();judged=false;
+ const opts=q.type==='判断'?q.options.map((t,i)=>({t,orig:'AB'[i]})):shuffle(q.options.map((t,i)=>({t,orig:'ABCD'[i]})));
+ q._opts=opts;
+ $('#main').innerHTML=`<div class="view">
+ <div class="qhead"><span class="tag">${mode}</span><span>第 ${qi+1} / ${queue.length} 题</span><span class="tag">${q.type}</span><span>第${q.chapter}章</span><span class="tag streak" id="streak" style="display:${streak>=2?'':'none'}">连对 ×${streak}</span><span id="timer" style="margin-left:auto">${fmt(sec)}</span></div>
+ <div class="progress"><i style="width:${qi/queue.length*100}%"></i></div>
+ <div class="stem">${q.stem}</div>
+ <div id="opts">${opts.map((o,i)=>`<button class="opt" style="animation-delay:${30+i*30}ms" data-orig="${o.orig}" onclick="pick(this)"><span class="lt">${'ABCD'[i]}</span><span>${o.t}</span></button>`).join('')}</div>
+ <div id="fb"></div>
+ <div class="row"><button class="btn" id="submit" disabled onclick="judge()">提交</button>
+ <button class="btn ghost" onclick="swap(()=>{qi++;renderQ(true)},140)">跳过</button></div></div>`;
+}
+function pick(el){
+ if(judged)return;const q=queue[qi],orig=el.dataset.orig;
+ if(q.type==='多选'){sel.has(orig)?sel.delete(orig):sel.add(orig);el.classList.toggle('sel')}
+ else{sel=new Set([orig]);document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o===el))}
+ $('#submit').disabled=sel.size===0;
+}
+function judge(){
+ const q=queue[qi];judged=true;
+ const mine=[...sel].sort().join(''),ans=q.answer.split('').sort().join('');
+ const ok=mine===ans;store.done[q.id]=ok;streak=ok?streak+1:0;bestStreak=Math.max(bestStreak,streak);
+ const st=$('#streak');if(st){st.textContent='连对 ×'+streak;st.style.display=streak>=2?'':'none';if(ok&&streak>=2){st.classList.remove('pop');void st.offsetWidth;st.classList.add('pop')}}
+ const bar=document.querySelector('.progress i');if(bar){bar.style.width=((qi+1)/queue.length*100)+'%';if(ok)bar.classList.add('glow')}
+ if(!ok&&!store.wrong.includes(q.id))store.wrong.push(q.id);
+ if(ok)store.wrong=store.wrong.filter(id=>id!==q.id);
+ save();
+ document.querySelectorAll('.opt').forEach(el=>{
+   const o=el.dataset.orig;
+   if(ans.includes(o)){el.classList.add('right');if(ok)el.classList.add('pulse')}
+   else if(sel.has(o))el.classList.add('wrong');
+ });
+ const ansText=q._opts.filter(o=>ans.includes(o.orig)).map(o=>'ABCD'[q._opts.indexOf(o)]+'. '+o.t).join('；');
+ $('#fb').innerHTML=`<div class="feedback ${ok?'ok':'no'}"><span class="badge">${ok?'✓':'✕'}</span><b>${ok?'答对了':'答错了'}</b>　正确答案：${ansText}${q.note?'<br><span style="color:var(--ink2)">'+q.note+'</span>':''}</div>`;
+ const b=$('#submit');b.textContent=qi+1>=queue.length?'看结果':'下一题';b.disabled=false;b.onclick=()=>swap(()=>{qi++;renderQ(true)},140);
+}
+function finish(){
+ clearInterval(timer);
+ const ids=queue.map(q=>q.id),right=ids.filter(id=>store.done[id]).length;
+ $('#main').innerHTML=`<div class="view" style="text-align:center;padding-top:40px">
+ <div class="score">${right} / ${queue.length}</div><p style="color:var(--ink2)">${mode} · 用时 ${fmt(sec)} · 正确率 ${Math.round(right/queue.length*100)}%${bestStreak>=3?' · 最高连对 '+bestStreak:''}</p>
+ <div class="row" style="justify-content:center"><button class="btn" onclick="startQuiz(queue,mode)">再来一轮</button>
+ <button class="btn ghost" onclick="show('wrong')">看错题本</button><button class="btn ghost" onclick="show('home')">回首页</button></div></div>`;
+}
+function kp(){
+ $('#main').innerHTML=`<div class="view"><h2 style="margin-top:0">知识点整理</h2><p style="color:var(--ink2)">按 14 章从 67 道原题提炼，共 ${KP.reduce((a,c)=>a+c.items.length,0)} 条。点章节标题右侧按钮可直接练该章。</p>
+ ${KP.map(c=>`<div class="kp-ch"><h3>第${c.id}章 ${c.name} <button class="chip" style="min-height:36px;margin-left:8px" onclick="chapterQuiz(${c.id})">练本章</button></h3>
+ ${c.items.map((it,i)=>`<div class="kp" style="animation-delay:${i*40}ms">${it}</div>`).join('')}</div>`).join('')}</div>`;
+}
+function wrong(){
+ const qs=DATA.questions.filter(q=>store.wrong.includes(q.id));
+ if(!qs.length){$('#main').innerHTML='<div class="view empty">错题本是空的，去刷几道题吧。</div>';return}
+ $('#main').innerHTML=`<div class="view"><h2 style="margin-top:0">错题本（${qs.length}）</h2>
+ <div class="row"><button class="btn" onclick="startQuiz(DATA.questions.filter(q=>store.wrong.includes(q.id)),'错题重练')">重练全部错题</button></div>
+ ${qs.map(q=>`<div class="kp"><span class="tag">第${q.chapter}章 · ${q.type}</span><div style="margin:8px 0">${q.stem}</div><div style="color:var(--green-t);font-weight:700">答案：${q.answer.split('').map(a=>a+'. '+q.options['ABCD'.indexOf(a)]).join('；')}</div>${q.note?'<div style="color:var(--ink2)">'+q.note+'</div>':''}</div>`).join('')}</div>`;
+}
+home();
+</script></body></html>

@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "repo": "xuanji-ge",
+  "updated": "2026-12-31",
+  "note": "期末四门题库轻量校验与发布打包清单（零重型构建器）。注意：quiz/index.html 内的百度网盘链接与提取码 1111 按小美决定原样保留，不得列为禁词。",
+  "courses": {
+    "history": {
+      "label": "中国近现代史纲要",
+      "path": "history/index.html",
+      "expected": {
+        "CHOICE": 849,
+        "SUBJ": 84,
+        "total": 933,
+        "know_total_points": 180,
+        "know_timeline_events": 137
+      }
+    },
+    "quiz": {
+      "label": "计算思维",
+      "path": "quiz/index.html",
+      "expected": {
+        "QUESTIONS": 582,
+        "FILLS": 184,
+        "total": 766,
+        "mock_papers": 10,
+        "mock_id_min": 6402,
+        "mock_id_max": 6411,
+        "mock_paper_choice": 60,
+        "mock_paper_fill": 17,
+        "mock_paper_score": 100
+      }
+    },
+    "military": {
+      "label": "军事理论与国家安全",
+      "path": "military/index.html",
+      "expected": {
+        "chapters": 15,
+        "questions": 380,
+        "kp_items": 66
+      }
+    },
+    "policy": {
+      "label": "形势与政策",
+      "path": "policy/index.html",
+      "expected": {
+        "QUESTIONS": 84
+      }
+    }
+  },
+  "publish_files": [
+    "index.html",
+    "sw.js",
+    "manifest.json",
+    "README.md",
+    "apple-touch-icon.png",
+    "icon-192.png",
+    "icon-512.png",
+    "zhengyuan/index.html",
+    "history/index.html",
+    "history/中国近现代史纲要-知识点汇总.docx",
+    "history/中国近现代史纲要-知识点汇总.pdf",
+    "quiz/index.html",
+    "military/index.html",
+    "policy/index.html"
+  ],
+  "forbidden_terms": [
+    "Muse",
+    "workspace/user/files",
+    "data:application/octet-stream;base64,",
+    "松沪会战",
+    "TODO",
+    "FIXME",
+    "/Users/",
+    "C:\\Users\\",
+    "/home/",
+    "file:///"
+  ],
+  "warn_terms": [
+    "[选项被图片裁切",
+    "原图缺失",
+    "原表缺失",
+    "待核",
+    "本题答案为推断",
+    "127.0.0.1",
+    "localhost:"
+  ],
+  "excluded_from_forbidden": [
+    "pan.baidu.com",
+    "提取码",
+    "1111"
+  ],
+  "allowlist_kept": [
+    {
+      "path": "quiz/index.html",
+      "must_contain": [
+        "https://pan.baidu.com/s/1e_jUvIE8UhD_9fww0P5s_w",
+        "提取码 <b>1111</b>"
+      ],
+      "note": "小美已拍板「不防白嫖、全部放一个网盘」，原样保留上机练习 23 套网盘链接与提取码 1111"
+    }
+  ],
+  "sw_file": "sw.js",
+  "ignored_repo_dirs": [
+    ".git",
+    "scripts",
+    "_backup",
+    "data"
+  ]
+}
